@@ -38,7 +38,7 @@ const categories = [{ id: 'experience', title: 'Experience' }, { id: 'side-produ
     <section class="work-panel" id="side-products" aria-labelledby="tab-side-products">
       <h2 class="panel-title">Side Projects</h2>
       <PaginatedList label="projects" tags={projectTags}>
-        <div class="work-cards project-grid" data-list-items>{projects.map(project => <LinkCard {...project} href={`/projects/${project.slug}/`} links={['devsummary', 'papersfly'].includes(project.theme) ? project.links : undefined} />)}</div>
+        <div class="work-cards project-grid" data-list-items>{projects.map(project => <LinkCard {...project} href={`/projects/${project.slug}/`} links={['replix', 'devsummary', 'papersfly'].includes(project.theme) ? project.links : undefined} />)}</div>
       </PaginatedList>
       <a class="text-link icon-link" href={repositoryLink} target="_blank" rel="noopener noreferrer"><Icon name="github" />More on GitHub <span aria-hidden="true">↗</span></a>
     </section>

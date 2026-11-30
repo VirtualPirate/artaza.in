@@ -23,8 +23,11 @@ assert.match(home, /href="#selected-work"/, 'Homepage offers a direct path to se
 assert.match(home, /href="https:\/\/github.com\/tauri-apps\/plugins-workspace\/pull\/1797"/, 'Homepage proof links to the actual Tauri contribution');
 const selectedWork = home.match(/<section class="selected-work"[\s\S]*?<\/section>/)?.[0];
 assert.ok(selectedWork, 'Selected work is available without JavaScript');
-for (const slug of ['devsummary-desktop', 'launchstack']) {
+for (const slug of ['devsummary-desktop', 'replix']) {
   assert.ok(selectedWork.includes(`href="/projects/${slug}/"`), `${slug}: reachable from homepage`);
+}
+assert.doesNotMatch(selectedWork, /LaunchStack|\/projects\/launchstack\//, 'Replix replaces LaunchStack in selected work');
+for (const slug of ['devsummary-desktop', 'launchstack']) {
   assert.match(read(`dist/projects/${slug}/index.html`), /class="project-story"/, `${slug}: includes engineering context`);
 }
 assert.equal((selectedWork.match(/<img\b/g) || []).length, 2, 'Both selected projects have a visual preview');
@@ -34,15 +37,19 @@ for (const detail of ['Stock Register', 'id="skills-heading"', 'FastAPI', 'Educa
 assert.match(read('dist/blog/index.html'), /Read on LinkedIn/);
 for (const [slug, date] of [['download-instagram-reels-by-scraping-using-nodejs', '2023-05-12'], ['how-to-use-prismjs-in-react-js', '2023-01-14']]) assert.ok(read(`dist/blog/${slug}/index.html`).includes(`datetime="${date}"`), `${slug}: original publication date and URL`);
 const projectCards = [...read('dist/work/index.html').matchAll(/<article class="work-card"[^>]*>[\s\S]*?<\/article>|<a class="work-card"[^>]*>[\s\S]*?<\/a>/g)].map(match => match[0]);
-for (const [slug, title] of [['devsummary-desktop', 'DevSummary Desktop'], ['devsummary', 'DevSummary'], ['papersfly', 'papersfly'], ['command-king', 'Command King'], ['launchstack', 'LaunchStack']]) {
+for (const [slug, title] of [['replix', 'Replix'], ['devsummary-desktop', 'DevSummary Desktop'], ['devsummary', 'DevSummary'], ['papersfly', 'papersfly'], ['command-king', 'Command King'], ['launchstack', 'LaunchStack']]) {
   const card = projectCards.find(card => card.includes(`href="/projects/${slug}/"`));
   assert.ok(card, `${slug}: project card links to detail page`);
   assert.ok(card.includes(title) && card.includes(`alt="${title} logo"`), `${slug}: title and original logo on card`);
   const detail = read(`dist/projects/${slug}/index.html`);
   assert.ok(detail.includes(`alt="${title} logo"`), `${slug}: logo on detail page`);
-  if (slug !== 'devsummary') {
+  if (!['replix', 'devsummary'].includes(slug)) {
     assert.ok(detail.includes(`https://github.com/VirtualPirate/${slug}`), `${slug}: source repository`);
     assert.ok(detail.includes('class="project-image"'), `${slug}: screenshot on detail page`);
+  }
+  if (slug === 'replix') {
+    assert.ok(card.includes('href="https://replix.pro"') && detail.includes('href="https://replix.pro"'), 'Replix: website link on card and detail page');
+    assert.match(read('dist/og/replix/index.html'), /From code to demo\./, 'Replix: relevant sharing preview');
   }
   if (slug === 'papersfly') {
     assert.equal((card.match(/class="card-url"/g) || []).length, 2, 'Papersfly card has website and source links');
@@ -204,7 +211,7 @@ tabs[0].events.keydown({ key: 'Tab', preventDefault() { assert.fail('Tab must ke
   const longBlog = listing(blogHtml, [...articles, ...articles, ...articles.slice(0, 1)].slice(0, 9), 'articles');
   const empty = listing(blogHtml, [], 'articles');
   assert.match(work, /<option value="" selected>All tags<\/option>/, 'The native tag dropdown defaults to all projects');
-  assert.equal(projects.cards.length, 6);
+  assert.equal(projects.cards.length, 7);
   assert.equal(blog.cards.length, 5);
   assert.ok(projects.cards.every(card => card.hidden === undefined), 'Every card is available before JavaScript runs');
   runInNewContext(read('src/scripts/lists.js'), { document: { querySelectorAll: () => [projects, blog, longBlog, empty] } });
@@ -212,18 +219,18 @@ tabs[0].events.keydown({ key: 'Tab', preventDefault() { assert.fail('Tab must ke
   assert.deepEqual(visible(projects), ['0', '1', '2', '3']);
   assert.ok(projects.previous.disabled && !projects.next.disabled && !projects.controls.hidden && !projects.pagination.hidden);
   projects.next.click();
-  assert.deepEqual(visible(projects), ['4', '5']);
-  assert.match(projects.status.textContent, /5–6 of 6 projects · Page 2 of 2/);
+  assert.deepEqual(visible(projects), ['4', '5', '6']);
+  assert.match(projects.status.textContent, /5–7 of 7 projects · Page 2 of 2/);
   assert.ok(projects.next.disabled);
   projects.next.click();
-  assert.deepEqual(visible(projects), ['4', '5'], 'Pagination must stay within its last page');
+  assert.deepEqual(visible(projects), ['4', '5', '6'], 'Pagination must stay within its last page');
   projects.filter.value = 'AI';
   projects.filter.events.change();
-  assert.deepEqual(visible(projects), ['1', '2'], 'Filtering on page two must reset to page one');
+  assert.deepEqual(visible(projects), ['0', '2', '3'], 'Filtering on page two must reset to page one');
   assert.equal(projects.filter.value, 'AI');
   assert.ok(projects.previous.disabled && projects.next.disabled);
   projects.filter.value = 'API'; projects.filter.events.change();
-  assert.deepEqual(visible(projects), ['5'], 'Tag matching is exact');
+  assert.deepEqual(visible(projects), ['6'], 'Tag matching is exact');
   assert.match(projects.status.textContent, /1–1 of 1 project · Page 1 of 1/);
   projects.filter.value = ''; projects.filter.events.change();
   assert.deepEqual(visible(projects), ['0', '1', '2', '3']);

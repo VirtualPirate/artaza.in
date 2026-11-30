@@ -30,7 +30,7 @@ const isSummary = project?.theme === 'devsummary';
       <div class="og-product">
         <div class="og-product-heading">
           {logo ? <Image src={logo} alt={`${project.title} logo`} width={80} height={80} widths={[80, 160]} sizes="80px" format="webp" loading="eager" /> : <span class="og-math-logo">ƒx</span>}
-          <span>{project.theme === 'launchstack' ? 'Ready to build.' : isSummary ? 'Git activity, made clear.' : project.theme === 'papersfly' ? 'From draft to PDF.' : project.theme === 'command-king' ? 'Your workspace. Your commands.' : 'An expression. A solution.'}</span>
+          <span>{project.theme === 'replix' ? 'From code to demo.' : project.theme === 'launchstack' ? 'Ready to build.' : isSummary ? 'Git activity, made clear.' : project.theme === 'papersfly' ? 'From draft to PDF.' : project.theme === 'command-king' ? 'Your workspace. Your commands.' : 'An expression. A solution.'}</span>
         </div>
         {project.theme === 'launchstack' && <div class="og-stack">
           <div><span class="og-stack-icon">@</span><span>Authentication<small>Email &amp; Google sign-in</small></span><span class="og-check">✓</span></div>

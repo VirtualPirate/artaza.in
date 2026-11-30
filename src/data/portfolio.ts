@@ -1,3 +1,5 @@
+import replixLogo from '../assets/projects/replix-logo.png';
+import replixImage from '../assets/projects/replix.webp';
 import launchstackImage from '../assets/projects/launchstack.png';
 import launchstackLogo from '../assets/projects/launchstack-logo.png';
 import devsummaryImage from '../assets/projects/devsummary-desktop.png';
@@ -59,6 +61,16 @@ export const education = {
 };
 
 export const projects = [
+  {
+    slug: 'replix', title: 'Replix', logo: 'R', logoImage: replixLogo, theme: 'replix',
+    tags: [{ label: 'Web app', color: 'blue' }, { label: 'AI', color: 'purple' }] as Tag[],
+    detailTags: [{ label: 'Web app', color: 'blue' }, { label: 'AI', color: 'purple' }, { label: 'Video', color: 'green' }] as Tag[],
+    description: 'Turn GitHub repositories into product demo videos with AI-generated walkthroughs.',
+    summary: 'A web app that builds product demos from your GitHub code. Describe the flow to show, then refine the video in plain English. Replix recreates the interface and renders an MP4 with voice-over, captions, music, and automatic zoom, without recording your screen.',
+    urlLabel: 'replix.pro', icon: 'browser' as const,
+    links: [{ label: 'Visit website', href: 'https://replix.pro' }],
+    image: replixImage, imageAlt: 'Replix demo preview with its logo and a headline about turning a product into a demo video.', imageCaption: 'Replix’s demo preview from its website.',
+  },
   {
     slug: 'launchstack', title: 'LaunchStack', logo: 'LS', logoImage: launchstackLogo, theme: 'launchstack',
     tags: [{ label: 'SaaS starter', color: 'green' }, { label: 'TypeScript', color: 'blue' }] as Tag[],

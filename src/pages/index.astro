@@ -3,7 +3,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import { Image } from 'astro:assets';
 import Tags from '../components/Tags.astro';
 import { profile, projects, contributions } from '../data/portfolio';
-const selectedProjects = ['devsummary-desktop', 'launchstack'].map(slug => projects.find(project => project.slug === slug)!);
+const selectedProjects = ['devsummary-desktop', 'replix'].map(slug => projects.find(project => project.slug === slug)!);
 const tauri = contributions[0];
 ---
 <SiteLayout title={`${profile.name} — ${profile.role}`} description={profile.description} active="Home" interactive>
@@ -31,7 +31,7 @@ const tauri = contributions[0];
       {selectedProjects.map(project => <article class="featured-project">
         <div class="featured-copy">
           <h3><a href={`/projects/${project.slug}/`}>{project.title}</a></h3>
-          <p>{project.slug === 'devsummary-desktop' ? 'Git activity turned into useful briefs, with the database and credentials stored on your computer.' : 'A TypeScript SaaS foundation with authentication, organizations, roles, and shared API validation.'}</p>
+          <p>{project.slug === 'devsummary-desktop' ? 'Git activity turned into useful briefs, with the database and credentials stored on your computer.' : project.description}</p>
           <Tags tags={project.detailTags} />
           <a class="text-link" href={`/projects/${project.slug}/`}>Explore {project.title} <span aria-hidden="true">→</span></a>
         </div>

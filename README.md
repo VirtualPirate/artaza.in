@@ -27,7 +27,7 @@ Set `PUBLIC_RRWEB_API_KEY` (a `public_key_rr_…` key) in `.env` or the host's
 build environment. Production builds then lazy-load the recorder on every page
 except the bare OG and grid-shapes previews. Without the key, no replay code ships.
 
-Review the website and all six project OG cards at `/og/`. Each card has a
+Review the website and all project OG cards at `/og/`. Each card has a
 full-size HTML view at `/og/site/` or `/og/{project-slug}/`, with a fixed
 1200 × 630 canvas. Edit `src/components/OGCard.astro` to adjust the designs;
 project names, descriptions, logos, and tags come from the portfolio data.
